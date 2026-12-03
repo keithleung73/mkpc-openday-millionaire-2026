@@ -1,11 +1,8 @@
 /* 環球學習挑戰｜誰是遊學百萬富翁
- * 題庫只根據學校已公布交流團資料，並非官方試題。
- * 來源：
- *  1. 交流團安排_已確定_2026-2027_9月至1月.docx（性質「學生交流團」為主；IT 比賽／展覽作加分題）
- *  2. 哈爾濱長春交流團_學生出發備忘（只用已公開團名、日期、中國東北；不用航班／酒店／名單）
- * 官方錯字已更正：褔州→福州、廣洲→廣州。
- * 9–12 月年份用 2026，1 月用 2027。
- * 不含教職員進修團或未確認行程，亦不顯示師生姓名。
+ * 題庫：世界著名旅遊景點常識，適合小五至小六。
+ * 只問公開、眾所周知、可核對嘅地理同景點知識；不是學校行程題。
+ * 事實來源為廣為人知嘅世界地理／景點常識（所在國家或城市、明顯特徵或用途、容易混淆嘅著名景點分別）。
+ * 不用年份冷門 trivia、入場費、遊客量、爭議數據或未公布資訊。
  */
 (function (root) {
   const LADDER = [
@@ -23,676 +20,771 @@
     { level: 12, prize: 1000000, safe: false }
   ];
 
-  const TOURS = {
-    "sz-band": { name: "深圳 銀樂隊少青團", kind: "main" },
-    "sz-guangming": { name: "深圳光明姊妹學校交流", kind: "main" },
-    nagoya: { name: "名古屋自主學習考察團", kind: "main" },
-    zhangjiagang: { name: "張家港 Steam會議", kind: "main" },
-    "gz-zengcheng": { name: "廣州增城姊妹學校交流活動", kind: "main" },
-    fuzhou: { name: "福州姊妹學校 足球隊交流活動", kind: "main" },
-    "harbin-changchun": { name: "哈爾濱、長春的歷史文化及經濟發展探索之旅", kind: "main" },
-    taiwan: { name: "台灣閱讀及歷史文化交流團", kind: "main" },
-    changsha: { name: "公民科、S4 IAL長沙團", kind: "main" },
-    shanghai: { name: "公民科、S5上海團", kind: "main" },
-    qingyuan: { name: "清遠自然探索文化團", kind: "main" },
-    "bett-uk": { name: "英國 BETT show", kind: "main" },
-    shenyang: { name: "「九一八事變95周年」— 瀋陽歷史文化探索之旅", kind: "main" },
-    "seoul-maker": { name: "韓國首爾 MAKER FAIRE", kind: "bonus" },
-    "hackmit-usa": { name: "HackMIT, USA", kind: "bonus" },
-    "id-science-oct": { name: "印尼 學生科學比賽（十月團）", kind: "bonus" },
-    "id-science-dec": { name: "印尼 學生科學比賽（十二月團）", kind: "bonus" },
-    "gz-maker": { name: "廣州 Maker Fair", kind: "bonus" },
-    "sz-drone": { name: "深圳 無人機培訓", kind: "bonus" },
-    "taipei-maker": { name: "台北 Maker Fair", kind: "bonus" }
-  };
-
-
-
+  /* band: 1=Q1–Q3 易；2=Q4–Q6 中（Q6 保底前）；3=Q7–Q9 較難；4=Q10–Q12 最難但仍適合小五小六
+   * landmarks: 同一局唔會重複同一景點（或本質相同嘅景點組，例如吉薩金字塔同獅身人面像）
+   * region: asia | europe | americas | africa | oceania
+   */
   const QUESTIONS = [
+    /* ——— 第一帶（易）：非常著名景點嘅國家或城市 ——— */
     {
-      id: "nagoya-country",
-      topic: "nagoya",
-      covers: ["nagoya"],
-      bonus: false,
-      q: "「名古屋自主學習考察團」去邊個國家？",
-      options: ["日本", "韓國", "英國", "美國"],
+      id: "eiffel-country",
+      band: 1,
+      landmarks: ["eiffel"],
+      region: "europe",
+      q: "巴黎鐵塔（艾菲爾鐵塔）喺邊個國家？",
+      options: ["法國", "意大利", "英國", "西班牙"],
+      answer: "法國",
+      hint: "呢座鐵塔喺歐洲一個以浪漫同藝術出名嘅國家，就喺呢個國家嘅首都。",
+      explain: "巴黎鐵塔喺法國巴黎，係法國最著名嘅地標之一。"
+    },
+    {
+      id: "liberty-city",
+      band: 1,
+      landmarks: ["statue-liberty"],
+      region: "americas",
+      q: "自由神像喺邊個城市？",
+      options: ["紐約", "倫敦", "悉尼", "里約熱內盧"],
+      answer: "紐約",
+      hint: "呢座雕像企喺美國東岸一個好大嘅港口城市，早期好多坐船到達嘅旅客都會見到佢。",
+      explain: "自由神像喺美國紐約，係呢個城市最為人熟悉嘅地標之一。"
+    },
+    {
+      id: "wall-country",
+      band: 1,
+      landmarks: ["great-wall"],
+      region: "asia",
+      q: "萬里長城喺邊個國家？",
+      options: ["中國", "日本", "印度", "韓國"],
+      answer: "中國",
+      hint: "呢度城牆非常長，同呢個東亞大國古代嘅防禦有關。",
+      explain: "萬里長城喺中國，係全世界最著名嘅古代建築之一。"
+    },
+    {
+      id: "opera-country",
+      band: 1,
+      landmarks: ["sydney-opera"],
+      region: "oceania",
+      q: "悉尼歌劇院喺邊個國家？",
+      options: ["澳洲", "紐西蘭", "英國", "美國"],
+      answer: "澳洲",
+      hint: "呢座白色、好似幾個貝殼疊埋嘅建築，喺南半球一個四面環海嘅大國。",
+      explain: "悉尼歌劇院喺澳洲悉尼，係大洋洲最著名嘅地標之一。"
+    },
+    {
+      id: "bigben-city",
+      band: 1,
+      landmarks: ["big-ben"],
+      region: "europe",
+      q: "大笨鐘喺邊個城市？",
+      options: ["倫敦", "巴黎", "羅馬", "柏林"],
+      answer: "倫敦",
+      hint: "呢座有大鐘面嘅高塔，喺英國首都一條好有名嘅河附近。",
+      explain: "大笨鐘喺英國倫敦。大家通常用呢個名稱呼國會大廈旁邊嗰座鐘樓。"
+    },
+    {
+      id: "fuji-country",
+      band: 1,
+      landmarks: ["fuji"],
+      region: "asia",
+      q: "富士山喺邊個國家？",
+      options: ["日本", "韓國", "中國", "菲律賓"],
       answer: "日本",
-      hint: "官方團名係「名古屋自主學習考察團」。",
-      explain: "官方已公布嘅學生交流團「名古屋自主學習考察團」去日本名古屋，日期係2026年9月29日至10月5日。",
-      source: { tour: "名古屋自主學習考察團", fact: "國家／地區：日本；日期：2026年9月29日至10月5日", field: "國家／地區" }
+      hint: "呢座外形好似倒轉雪糕筒嘅高山，係呢個東亞島國最出名嘅山。",
+      explain: "富士山喺日本，係日本最著名、最具代表性嘅山。"
     },
     {
-      id: "nagoya-date",
-      topic: "nagoya",
-      covers: ["nagoya"],
-      bonus: false,
-      q: "「名古屋自主學習考察團」嘅公布行程日期係？",
-      options: [
-        "2026年9月29日至10月5日",
-        "2026年9月15日至19日",
-        "2027年1月17日至27日",
-        "2026年11月19日至22日"
-      ],
-      answer: "2026年9月29日至10月5日",
-      hint: "呢個考察團喺2026年9月底出發，到10月上旬結束。",
-      explain: "「名古屋自主學習考察團」嘅公布日期係2026年9月29日至10月5日。",
-      source: { tour: "名古屋自主學習考察團", fact: "日期：2026年9月29日至10月5日", field: "日期" }
+      id: "pyramids-country",
+      band: 1,
+      landmarks: ["giza"],
+      region: "africa",
+      q: "吉薩金字塔群主要喺邊個國家？",
+      options: ["埃及", "希臘", "意大利", "印度"],
+      answer: "埃及",
+      hint: "呢啲三角形古墓喺非洲東北部，同古代法老王文明有關。",
+      explain: "吉薩金字塔喺埃及，係古埃及最著名嘅遺跡。"
     },
     {
-      id: "taiwan-place",
-      topic: "taiwan-place",
-      covers: ["taiwan"],
-      bonus: false,
-      q: "「台灣閱讀及歷史文化交流團」去邊度？",
-      options: ["台灣", "日本", "英國", "印尼"],
-      answer: "台灣",
-      hint: "官方團名已經寫出目的地，同閱讀及歷史文化有關。",
-      explain: "官方學生交流團「台灣閱讀及歷史文化交流團」去台灣，日期係2026年12月3日至6日。",
-      source: { tour: "台灣閱讀及歷史文化交流團", fact: "地點：台灣；日期：2026年12月3日至6日", field: "城市／地區" }
+      id: "taipei101-city",
+      band: 1,
+      landmarks: ["taipei101"],
+      region: "asia",
+      q: "台北 101 喺邊個城市？",
+      options: ["台北", "東京", "上海", "新加坡"],
+      answer: "台北",
+      hint: "呢座超高樓嘅名已經寫出佢喺邊個城市，位置喺台灣。",
+      explain: "台北 101 喺台灣台北，係亞洲好著名嘅摩天大樓。"
     },
     {
-      id: "qingyuan-city",
-      topic: "qingyuan-place",
-      covers: ["qingyuan"],
-      bonus: false,
-      q: "「清遠自然探索文化團」去邊個城市？",
-      options: ["清遠", "長沙", "上海", "福州"],
-      answer: "清遠",
-      hint: "官方團名已經寫出城市，活動重點同自然探索有關。",
-      explain: "官方學生交流團「清遠自然探索文化團」去清遠，日期係2026年12月17日至20日。",
-      source: { tour: "清遠自然探索文化團", fact: "城市：清遠；日期：2026年12月17日至20日", field: "城市" }
-    },
-    {
-      id: "fuzhou-place",
-      topic: "fuzhou",
-      covers: ["fuzhou"],
-      bonus: false,
-      q: "福州姊妹學校足球隊交流活動，福州喺邊度？",
-      options: ["中國福建", "英國", "日本", "美國"],
-      answer: "中國福建",
-      hint: "福州係中國一個省份嘅省會，呢個團亦係姊妹學校交流。",
-      explain: "「福州姊妹學校 足球隊交流活動」去福州，福州喺中國福建。公布日期係2026年11月19日至22日。",
-      source: { tour: "福州姊妹學校 足球隊交流活動", fact: "城市：福州；地區：中國福建；日期：2026年11月19日至22日", field: "國家／地區" }
-    },
-    {
-      id: "fuzhou-nature",
-      topic: "fuzhou",
-      covers: ["fuzhou"],
-      bonus: false,
-      q: "「福州姊妹學校 足球隊交流活動」嘅活動性質，以下邊項最準確？",
-      options: ["姊妹學校足球隊交流", "Steam會議", "自然探索文化", "BETT show"],
-      answer: "姊妹學校足球隊交流",
-      hint: "官方團名同時提到姊妹學校，亦提到一種球類隊伍。",
-      explain: "官方團名係「福州姊妹學校 足球隊交流活動」，屬已確定學生交流團，日期係2026年11月19日至22日。",
-      source: { tour: "福州姊妹學校 足球隊交流活動", fact: "活動性質：姊妹學校足球隊交流；日期：2026年11月19日至22日", field: "活動性質" }
-    },
-    {
-      id: "sz-distinguish",
-      topic: "shenzhen-pair",
-      covers: ["sz-band", "sz-guangming"],
-      bonus: false,
-      q: "學校有兩個去深圳嘅已確定學生交流團。點樣正確分辨佢哋？",
-      options: [
-        "9月係銀樂隊少青團，10月係光明姊妹學校交流",
-        "9月係光明姊妹學校交流，10月係銀樂隊少青團",
-        "兩團都係銀樂隊少青團，只係日期唔同",
-        "兩團都係無人機培訓（比賽／展覽加分題），只係日期唔同"
-      ],
-      answer: "9月係銀樂隊少青團，10月係光明姊妹學校交流",
-      hint: "兩個都去深圳，但月份唔同；較早嗰團，官方名稱同音樂隊伍有關。",
-      explain: "「深圳 銀樂隊少青團」喺2026年9月15日至19日舉行；「深圳光明姊妹學校交流」喺2026年10月28日至29日舉行。兩者都係已確定學生交流團，不要同「深圳 無人機培訓」（比賽／展覽加分題）混淆。",
-      source: {
-        tour: "深圳 銀樂隊少青團；深圳光明姊妹學校交流",
-        fact: "銀樂隊少青團：2026年9月15日至19日；光明姊妹學校交流：2026年10月28日至29日",
-        field: "團名／日期對比"
-      }
-    },
-    {
-      id: "sz-band-date",
-      topic: "shenzhen-pair",
-      covers: ["sz-band"],
-      bonus: false,
-      q: "「深圳 銀樂隊少青團」嘅公布行程日期係？",
-      options: [
-        "2026年9月15日至19日",
-        "2026年10月28日至29日",
-        "2026年10月16日至20日",
-        "2026年12月17日至20日"
-      ],
-      answer: "2026年9月15日至19日",
-      hint: "呢個學生交流團喺2026年9月中舉行，唔係10月。",
-      explain: "「深圳 銀樂隊少青團」嘅公布日期係2026年9月15日至19日。10月28日至29日係「深圳光明姊妹學校交流」。",
-      source: { tour: "深圳 銀樂隊少青團", fact: "日期：2026年9月15日至19日", field: "日期" }
-    },
-    {
-      id: "sz-gm-name",
-      topic: "shenzhen-pair",
-      covers: ["sz-guangming"],
-      bonus: false,
-      q: "2026年10月28日至29日去深圳嘅已確定學生交流團，官方名稱係？",
-      options: [
-        "深圳光明姊妹學校交流",
-        "深圳 銀樂隊少青團",
-        "深圳 無人機培訓（比賽／展覽加分題）",
-        "清遠自然探索文化團"
-      ],
-      answer: "深圳光明姊妹學校交流",
-      hint: "10月底呢團去深圳，官方名稱提到光明同姊妹學校。",
-      explain: "2026年10月28日至29日舉行嘅係「深圳光明姊妹學校交流」。9月15日至19日先至係「深圳 銀樂隊少青團」。",
-      source: { tour: "深圳光明姊妹學校交流", fact: "日期：2026年10月28日至29日；性質：姊妹學校交流", field: "團名／日期" }
-    },
-    {
-      id: "zjg-nature",
-      topic: "zhangjiagang",
-      covers: ["zhangjiagang"],
-      bonus: false,
-      q: "「張家港 Steam會議」屬於邊一種已公布活動？",
-      options: ["Steam會議（學生交流團）", "足球隊交流", "自然探索文化", "BETT show"],
-      answer: "Steam會議（學生交流團）",
-      hint: "官方團名已經寫出會議類型，呢團屬已確定學生交流團。",
-      explain: "「張家港 Steam會議」係已確定學生交流團，公布日期係2026年10月29日至11月1日。",
-      source: { tour: "張家港 Steam會議", fact: "活動性質：Steam會議（學生交流團）；日期：2026年10月29日至11月1日", field: "活動性質" }
-    },
-    {
-      id: "zjg-date",
-      topic: "zhangjiagang",
-      covers: ["zhangjiagang"],
-      bonus: false,
-      q: "「張家港 Steam會議」嘅公布行程日期係？",
-      options: [
-        "2026年10月29日至11月1日",
-        "2026年10月30日至11月1日",
-        "2026年10月28日至29日",
-        "2026年11月19日至22日"
-      ],
-      answer: "2026年10月29日至11月1日",
-      hint: "呢團喺2026年10月底出發，到11月1日結束；出發日比廣州增城姊妹學校交流活動早一日。",
-      explain: "「張家港 Steam會議」嘅公布日期係2026年10月29日至11月1日。「廣州增城姊妹學校交流活動」則係2026年10月30日至11月1日。",
-      source: { tour: "張家港 Steam會議", fact: "日期：2026年10月29日至11月1日", field: "日期" }
-    },
-    {
-      id: "harbin-cities",
-      topic: "harbin-changchun",
-      covers: ["harbin-changchun"],
-      bonus: false,
-      q: "「哈爾濱、長春的歷史文化及經濟發展探索之旅」包括邊啲城市？",
-      options: [
-        "哈爾濱同長春（同一個官方團）",
-        "只去哈爾濱",
-        "只去長春",
-        "哈爾濱同瀋陽（同一個官方團）"
-      ],
-      answer: "哈爾濱同長春（同一個官方團）",
-      hint: "官方團名用頓號連住兩座城市，佢哋同屬一個已公布交流團。",
-      explain: "呢個已公布交流團同時包括哈爾濱同長春，並唔係兩個獨立團。日期係2026年11月27日至12月1日，地點喺中國東北。",
-      source: {
-        tour: "哈爾濱、長春的歷史文化及經濟發展探索之旅",
-        fact: "城市：哈爾濱、長春（同一官方團）；地區：中國東北；日期：2026年11月27日至12月1日",
-        field: "團名／城市"
-      }
-    },
-    {
-      id: "harbin-region",
-      topic: "harbin-changchun",
-      covers: ["harbin-changchun"],
-      bonus: false,
-      q: "「哈爾濱、長春的歷史文化及經濟發展探索之旅」喺中國邊個地區？",
-      options: ["中國東北", "中國福建", "英國", "日本"],
-      answer: "中國東北",
-      hint: "哈爾濱同長春都位於中國較北嘅地區。",
-      explain: "呢個已公布交流團去哈爾濱同長春，兩座城市都喺中國東北。日期係2026年11月27日至12月1日。",
-      source: {
-        tour: "哈爾濱、長春的歷史文化及經濟發展探索之旅",
-        fact: "地區：中國東北；日期：2026年11月27日至12月1日",
-        field: "國家／地區"
-      }
-    },
-    {
-      id: "harbin-date",
-      topic: "harbin-changchun",
-      covers: ["harbin-changchun"],
-      bonus: false,
-      q: "「哈爾濱、長春的歷史文化及經濟發展探索之旅」嘅公布行程日期係？",
-      options: [
-        "2026年11月27日至12月1日",
-        "2026年11月19日至22日",
-        "2027年1月25日至29日",
-        "2026年12月3日至6日"
-      ],
-      answer: "2026年11月27日至12月1日",
-      hint: "呢團喺2026年11月下旬出發，到12月1日結束。",
-      explain: "已公布日期係2026年11月27日至12月1日。呢個係同一個官方團，同時包括哈爾濱同長春。",
-      source: {
-        tour: "哈爾濱、長春的歷史文化及經濟發展探索之旅",
-        fact: "日期：2026年11月27日至12月1日",
-        field: "日期"
-      }
-    },
-    {
-      id: "cs-sh-diff",
-      topic: "changsha-shanghai",
-      covers: ["changsha", "shanghai"],
-      bonus: false,
-      q: "「公民科、S4 IAL長沙團」同「公民科、S5上海團」有咩分別？",
-      options: [
-        "兩個都係公民科；S4 IAL去長沙，S5去上海",
-        "兩個都係公民科；S4 IAL去上海，S5去長沙",
-        "只有長沙團屬於公民科",
-        "兩團去同一個城市，只係年級唔同"
-      ],
-      answer: "兩個都係公民科；S4 IAL去長沙，S5去上海",
-      hint: "兩團官方名稱都寫咗公民科；城市名同年級一齊寫喺團名入面。",
-      explain: "兩團都係已確定學生交流團，同屬公民科。「公民科、S4 IAL長沙團」去長沙（2026年12月8日至11日）；「公民科、S5上海團」去上海（2026年12月8日至12日）。",
-      source: {
-        tour: "公民科、S4 IAL長沙團；公民科、S5上海團",
-        fact: "兩者皆為公民科；S4 IAL長沙團：2026年12月8日至11日；S5上海團：2026年12月8日至12日",
-        field: "團名／對象／城市對比"
-      }
-    },
-    {
-      id: "changsha-city",
-      topic: "changsha-shanghai",
-      covers: ["changsha"],
-      bonus: false,
-      q: "「公民科、S4 IAL長沙團」去邊個城市？",
-      options: ["長沙", "上海", "長春", "清遠"],
-      answer: "長沙",
-      hint: "官方團名寫咗年級／課程同城市；呢團係 S4 IAL。",
-      explain: "「公民科、S4 IAL長沙團」去長沙，公布日期係2026年12月8日至11日。去上海嘅係「公民科、S5上海團」。",
-      source: { tour: "公民科、S4 IAL長沙團", fact: "城市：長沙；對象：S4 IAL；日期：2026年12月8日至11日", field: "城市／對象" }
-    },
-    {
-      id: "shanghai-city",
-      topic: "changsha-shanghai",
-      covers: ["shanghai"],
-      bonus: false,
-      q: "「公民科、S5上海團」去邊個城市？",
-      options: ["上海", "長沙", "深圳", "福州"],
-      answer: "上海",
-      hint: "官方團名寫咗年級同城市；呢團係 S5。",
-      explain: "「公民科、S5上海團」去上海，公布日期係2026年12月8日至12日。去長沙嘅係「公民科、S4 IAL長沙團」。",
-      source: { tour: "公民科、S5上海團", fact: "城市：上海；對象：S5；日期：2026年12月8日至12日", field: "城市／對象" }
-    },
-    {
-      id: "zengcheng-date",
-      topic: "gz-zengcheng",
-      covers: ["gz-zengcheng"],
-      bonus: false,
-      q: "2026年10月30日至11月1日舉行嘅已確定學生交流團，官方名稱係？",
-      options: [
-        "廣州增城姊妹學校交流活動",
-        "張家港 Steam會議",
-        "廣州 Maker Fair（比賽／展覽加分題）",
-        "深圳光明姊妹學校交流"
-      ],
-      answer: "廣州增城姊妹學校交流活動",
-      hint: "呢團去廣州增城，屬姊妹學校交流；日期由10月30日開始，唔係10月29日。",
-      explain: "2026年10月30日至11月1日舉行嘅係「廣州增城姊妹學校交流活動」。2026年10月29日至11月1日舉行嘅係「張家港 Steam會議」。廣州 Maker Fair 屬比賽／展覽加分題，日期係2026年10月16日至19日。",
-      source: { tour: "廣州增城姊妹學校交流活動", fact: "日期：2026年10月30日至11月1日；性質：姊妹學校交流", field: "團名／日期" }
-    },
-    {
-      id: "zengcheng-name",
-      topic: "gz-zengcheng",
-      covers: ["gz-zengcheng"],
-      bonus: false,
-      q: "去廣州增城嘅已確定學生交流團，官方名稱係？",
-      options: [
-        "廣州增城姊妹學校交流活動",
-        "廣州 Maker Fair（比賽／展覽加分題）",
-        "深圳光明姊妹學校交流",
-        "福州姊妹學校 足球隊交流活動"
-      ],
-      answer: "廣州增城姊妹學校交流活動",
-      hint: "呢團屬姊妹學校交流，目的地寫咗廣州一個區名。不要同廣州嘅 Maker Fair 加分題混淆。",
-      explain: "已確定學生交流團係「廣州增城姊妹學校交流活動」，日期為2026年10月30日至11月1日。「廣州 Maker Fair」係比賽／展覽加分題，唔是呢個學生交流團。",
-      source: { tour: "廣州增城姊妹學校交流活動", fact: "地點：廣州增城；性質：姊妹學校交流；日期：2026年10月30日至11月1日", field: "團名／城市" }
-    },
-    {
-      id: "taiwan-nature",
-      topic: "taiwan-nature",
-      covers: ["taiwan"],
-      bonus: false,
-      q: "「台灣閱讀及歷史文化交流團」嘅活動重點係？",
-      options: ["閱讀及歷史文化", "足球隊交流", "Steam會議", "自然探索"],
-      answer: "閱讀及歷史文化",
-      hint: "官方團名已經寫出活動重點，同書本同歷史有關。",
-      explain: "官方團名係「台灣閱讀及歷史文化交流團」，屬已確定學生交流團，日期係2026年12月3日至6日。",
-      source: { tour: "台灣閱讀及歷史文化交流團", fact: "活動性質：閱讀及歷史文化；日期：2026年12月3日至6日", field: "活動性質" }
-    },
-    {
-      id: "qingyuan-nature",
-      topic: "qingyuan-nature",
-      covers: ["qingyuan"],
-      bonus: false,
-      q: "「清遠自然探索文化團」嘅活動重點係？",
-      options: ["自然探索文化", "足球隊交流", "Steam會議", "BETT show"],
-      answer: "自然探索文化",
-      hint: "官方團名已經寫出活動重點，同大自然探索有關。",
-      explain: "官方團名係「清遠自然探索文化團」，屬已確定學生交流團，日期係2026年12月17日至20日。",
-      source: { tour: "清遠自然探索文化團", fact: "活動性質：自然探索文化；日期：2026年12月17日至20日", field: "活動性質" }
-    },
-    {
-      id: "qingyuan-date",
-      topic: "qingyuan-nature",
-      covers: ["qingyuan"],
-      bonus: false,
-      q: "「清遠自然探索文化團」嘅公布行程日期係？",
-      options: [
-        "2026年12月17日至20日",
-        "2026年12月3日至6日",
-        "2026年12月8日至11日",
-        "2027年1月17日至27日"
-      ],
-      answer: "2026年12月17日至20日",
-      hint: "呢團喺2026年12月中下旬舉行，遲過台灣團同長沙團。",
-      explain: "「清遠自然探索文化團」嘅公布日期係2026年12月17日至20日。",
-      source: { tour: "清遠自然探索文化團", fact: "日期：2026年12月17日至20日", field: "日期" }
-    },
-    {
-      id: "bett-year",
-      topic: "bett-uk",
-      covers: ["bett-uk"],
-      bonus: false,
-      q: "「英國 BETT show」呢個已確定學生交流團，喺邊個年份舉行？",
-      options: ["2027年", "2026年", "2025年", "2028年"],
-      answer: "2027年",
-      hint: "學校已公布交流團安排入面，1月嘅行程屬於2026–2027學年嘅第二個年度。",
-      explain: "「英國 BETT show」嘅公布日期係2027年1月17日至27日。9月至12月嘅已確定交流團則用2026年。",
-      source: { tour: "英國 BETT show", fact: "日期：2027年1月17日至27日；國家：英國", field: "年份／日期" }
-    },
-    {
-      id: "bett-date",
-      topic: "bett-uk",
-      covers: ["bett-uk"],
-      bonus: false,
-      q: "「英國 BETT show」嘅公布行程日期係？",
-      options: [
-        "2027年1月17日至27日",
-        "2026年1月17日至27日",
-        "2027年1月25日至29日",
-        "2026年9月29日至10月5日"
-      ],
-      answer: "2027年1月17日至27日",
-      hint: "呢團喺英國舉行，日期喺1月中至下旬，年份唔係2026。",
-      explain: "「英國 BETT show」喺英國舉行，公布日期係2027年1月17日至27日。2027年1月25日至29日係瀋陽團。",
-      source: { tour: "英國 BETT show", fact: "國家：英國；日期：2027年1月17日至27日", field: "日期" }
-    },
-    {
-      id: "bett-country",
-      topic: "bett-uk",
-      covers: ["bett-uk"],
-      bonus: false,
-      q: "「英國 BETT show」喺邊個國家舉行？",
-      options: ["英國", "日本", "韓國", "美國"],
-      answer: "英國",
-      hint: "官方團名已經寫出國家，活動名稱係 BETT show。",
-      explain: "「英國 BETT show」喺英國舉行，屬已確定學生交流團，日期係2027年1月17日至27日。",
-      source: { tour: "英國 BETT show", fact: "國家：英國；日期：2027年1月17日至27日", field: "國家／地區" }
-    },
-    {
-      id: "shenyang-theme",
-      topic: "shenyang",
-      covers: ["shenyang"],
-      bonus: false,
-      q: "去瀋陽嘅已確定學生交流團，官方名稱提到邊個歷史主題？",
-      options: ["九一八事變95周年", "Steam會議", "BETT show", "銀樂隊少青團"],
-      answer: "九一八事變95周年",
-      hint: "官方團名用引號寫出一個以「九一八」開頭嘅紀念主題，後面再寫瀋陽歷史文化探索之旅。",
-      explain: "官方團名係「『九一八事變95周年』— 瀋陽歷史文化探索之旅」，去瀋陽，公布日期係2027年1月25日至29日。",
-      source: {
-        tour: "「九一八事變95周年」— 瀋陽歷史文化探索之旅",
-        fact: "城市：瀋陽；主題：九一八事變95周年；日期：2027年1月25日至29日",
-        field: "團名／活動性質"
-      }
-    },
-    {
-      id: "shenyang-city",
-      topic: "shenyang",
-      covers: ["shenyang"],
-      bonus: false,
-      q: "「『九一八事變95周年』— 瀋陽歷史文化探索之旅」去邊個城市？",
-      options: ["瀋陽", "長春", "哈爾濱", "長沙"],
-      answer: "瀋陽",
-      hint: "官方團名後半部分已經寫出城市，呢團屬歷史文化探索。",
-      explain: "呢個已確定學生交流團去瀋陽，公布日期係2027年1月25日至29日。哈爾濱同長春屬另一個官方團。",
-      source: {
-        tour: "「九一八事變95周年」— 瀋陽歷史文化探索之旅",
-        fact: "城市：瀋陽；日期：2027年1月25日至29日",
-        field: "城市"
-      }
-    },
-    {
-      id: "shenyang-year",
-      topic: "shenyang",
-      covers: ["shenyang"],
-      bonus: false,
-      q: "「『九一八事變95周年』— 瀋陽歷史文化探索之旅」喺邊個年份舉行？",
-      options: ["2027年", "2026年", "2025年", "2028年"],
-      answer: "2027年",
-      hint: "呢團喺1月下旬出發，屬於2026–2027學年裡1月嘅行程。",
-      explain: "瀋陽團嘅公布日期係2027年1月25日至29日。同年1月17日至27日則係「英國 BETT show」。",
-      source: {
-        tour: "「九一八事變95周年」— 瀋陽歷史文化探索之旅",
-        fact: "日期：2027年1月25日至29日",
-        field: "年份／日期"
-      }
-    },
-    {
-      id: "jan-2027",
-      topic: "shenyang",
-      covers: ["shenyang", "bett-uk"],
-      bonus: false,
-      q: "以下邊個已確定學生交流團喺2027年舉行？",
-      options: [
-        "英國 BETT show",
-        "名古屋自主學習考察團",
-        "台灣閱讀及歷史文化交流團",
-        "福州姊妹學校 足球隊交流活動"
-      ],
-      answer: "英國 BETT show",
-      hint: "9月至12月已確定交流團用2026年；1月嘅學生交流團先至用2027年。",
-      explain: "2027年1月嘅已確定學生交流團包括「英國 BETT show」（1月17日至27日）同「『九一八事變95周年』— 瀋陽歷史文化探索之旅」（1月25日至29日）。其他三個選項都喺2026年舉行。",
-      source: {
-        tour: "英國 BETT show；「九一八事變95周年」— 瀋陽歷史文化探索之旅",
-        fact: "兩者皆為2027年1月：BETT 17–27/1/2027；瀋陽 25–29/1/2027",
-        field: "年份對比"
-      }
-    },
-
-    /* —— 比賽／展覽加分題 —— */
-    {
-      id: "seoul-place",
-      topic: "bonus",
-      covers: ["seoul-maker"],
-      bonus: true,
-      q: "【比賽／展覽加分題】「韓國首爾 MAKER FAIRE」喺邊度舉行？",
-      options: ["韓國", "英國", "美國", "日本"],
-      answer: "韓國",
-      hint: "官方名稱寫咗國家同城市，呢項係 IT 展覽，唔是已確定學生交流團。",
-      explain: "「韓國首爾 MAKER FAIRE」係 IT 展覽（加分題，並非已確定學生交流團），喺韓國首爾舉行，日期係2026年9月17日至21日。",
-      source: { tour: "韓國首爾 MAKER FAIRE", fact: "性質：IT 展覽；地點：韓國首爾；日期：2026年9月17日至21日", field: "國家／性質" }
-    },
-    {
-      id: "seoul-kind",
-      topic: "bonus",
-      covers: ["seoul-maker"],
-      bonus: true,
-      q: "【比賽／展覽加分題】「韓國首爾 MAKER FAIRE」喺官方安排入面嘅性質係？",
-      options: ["IT 展覽", "IT 比賽", "學生交流團", "足球隊交流"],
-      answer: "IT 展覽",
-      hint: "呢項喺韓國首爾舉行，官方性質屬於展覽，唔是比賽。",
-      explain: "「韓國首爾 MAKER FAIRE」嘅官方性質係 IT 展覽，日期係2026年9月17日至21日。呢項係加分題，並非已確定學生交流團。",
-      source: { tour: "韓國首爾 MAKER FAIRE", fact: "性質：IT 展覽；日期：2026年9月17日至21日", field: "活動性質" }
-    },
-    {
-      id: "hackmit-place",
-      topic: "bonus",
-      covers: ["hackmit-usa"],
-      bonus: true,
-      q: "【比賽／展覽加分題】「HackMIT, USA」喺邊個國家舉行？",
-      options: ["美國", "英國", "日本", "韓國"],
+      id: "goldengate-country",
+      band: 1,
+      landmarks: ["golden-gate"],
+      region: "americas",
+      q: "金門大橋喺邊個國家？",
+      options: ["美國", "英國", "澳洲", "加拿大"],
       answer: "美國",
-      hint: "官方名稱末段用 USA 標示國家，呢項係 IT 比賽。",
-      explain: "「HackMIT, USA」係 IT 比賽（加分題，並非已確定學生交流團），喺美國舉行，日期係2026年9月18日至23日。",
-      source: { tour: "HackMIT, USA", fact: "性質：IT 比賽；國家：美國；日期：2026年9月18日至23日", field: "國家／性質" }
+      hint: "呢條橙紅色大橋喺北美洲西岸一個靠海嘅大城市附近。",
+      explain: "金門大橋喺美國舊金山，係美國西岸好出名嘅大橋。"
     },
     {
-      id: "hackmit-kind",
-      topic: "bonus",
-      covers: ["hackmit-usa"],
-      bonus: true,
-      q: "【比賽／展覽加分題】「HackMIT, USA」喺官方安排入面嘅性質係？",
-      options: ["IT 比賽", "IT 展覽", "學生交流團", "自然探索文化"],
-      answer: "IT 比賽",
-      hint: "呢項喺美國舉行，官方性質屬於比賽，唔是展覽。",
-      explain: "「HackMIT, USA」嘅官方性質係 IT 比賽，日期係2026年9月18日至23日。呢項係加分題，並非已確定學生交流團。",
-      source: { tour: "HackMIT, USA", fact: "性質：IT 比賽；日期：2026年9月18日至23日", field: "活動性質" }
+      id: "colosseum-country",
+      band: 1,
+      landmarks: ["colosseum"],
+      region: "europe",
+      q: "羅馬競技場喺邊個國家？",
+      options: ["意大利", "希臘", "法國", "西班牙"],
+      answer: "意大利",
+      hint: "呢座圓形古劇場喺南歐一個以古羅馬文明聞名嘅國家，就喺佢嘅首都。",
+      explain: "羅馬競技場喺意大利羅馬，係古羅馬流傳至今日最著名嘅建築之一。"
     },
     {
-      id: "id-oct-date",
-      topic: "bonus",
-      covers: ["id-science-oct"],
-      bonus: true,
-      q: "【比賽／展覽加分題】官方名單入面，「印尼 學生科學比賽」有兩次行程。十月團嘅公布日期係？",
-      options: [
-        "2026年10月12日至19日",
-        "2026年12月7日至11日",
-        "2026年10月16日至19日",
-        "2026年9月17日至21日"
-      ],
-      answer: "2026年10月12日至19日",
-      hint: "兩次都係印尼學生科學比賽，但日期唔同；十月團由12日去到19日。",
-      explain: "「印尼 學生科學比賽」係 IT 比賽，有兩次獨立行程，唔好當成同一個團。十月團日期係2026年10月12日至19日；十二月團日期係2026年12月7日至11日。呢項係加分題，並非已確定學生交流團。",
-      source: { tour: "印尼 學生科學比賽（十月團）", fact: "性質：IT 比賽；十月團日期：2026年10月12日至19日", field: "日期（兩次行程須分清）" }
+      id: "merlion-city",
+      band: 1,
+      landmarks: ["merlion"],
+      region: "asia",
+      q: "魚尾獅喺邊個城市？",
+      options: ["新加坡", "曼谷", "吉隆坡", "香港"],
+      answer: "新加坡",
+      hint: "呢座獅子頭、魚身嘅雕像，喺東南亞一個城市國家嘅海邊。",
+      explain: "魚尾獅喺新加坡，係呢個城市國家最為人熟悉嘅標誌之一。"
     },
     {
-      id: "id-dec-date",
-      topic: "bonus",
-      covers: ["id-science-dec"],
-      bonus: true,
-      q: "【比賽／展覽加分題】官方名單入面，「印尼 學生科學比賽」有兩次行程。十二月團嘅公布日期係？",
-      options: [
-        "2026年12月7日至11日",
-        "2026年10月12日至19日",
-        "2027年1月17日至27日",
-        "2026年12月8日至12日"
-      ],
-      answer: "2026年12月7日至11日",
-      hint: "十二月呢次由7日去到11日，年份仍然係2026，唔好同上海團日期混淆。",
-      explain: "十二月團日期係2026年12月7日至11日。十月團則係2026年10月12日至19日。兩次都係 IT 比賽加分題，並非已確定學生交流團。",
-      source: { tour: "印尼 學生科學比賽（十二月團）", fact: "性質：IT 比賽；十二月團日期：2026年12月7日至11日", field: "日期（兩次行程須分清）" }
+      id: "pearl-city",
+      band: 1,
+      landmarks: ["oriental-pearl"],
+      region: "asia",
+      q: "東方明珠廣播電視塔喺邊個城市？",
+      options: ["上海", "北京", "廣州", "台北"],
+      answer: "上海",
+      hint: "呢座有一粒粒圓球嘅高塔，企喺中國一個沿海大都市、黃浦江附近。",
+      explain: "東方明珠喺中國上海，企喺黃浦江畔，係上海最著名嘅地標之一。"
     },
     {
-      id: "gz-maker-kind",
-      topic: "bonus",
-      covers: ["gz-maker"],
-      bonus: true,
-      q: "【比賽／展覽加分題】「廣州 Maker Fair」喺官方安排入面嘅性質係？",
-      options: ["IT 展覽", "IT 比賽", "姊妹學校交流", "Steam會議"],
-      answer: "IT 展覽",
-      hint: "呢項喺廣州舉行，官方性質屬於展覽；唔好當成廣州增城姊妹學校交流活動。",
-      explain: "「廣州 Maker Fair」係 IT 展覽，日期係2026年10月16日至19日。呢項係加分題，並非已確定學生交流團。去廣州增城嘅學生交流團係「廣州增城姊妹學校交流活動」。",
-      source: { tour: "廣州 Maker Fair", fact: "性質：IT 展覽；日期：2026年10月16日至19日", field: "活動性質" }
+      id: "christ-country",
+      band: 1,
+      landmarks: ["christ-redeemer"],
+      region: "americas",
+      q: "里約熱內盧基督像喺邊個國家？",
+      options: ["巴西", "秘魯", "墨西哥", "美國"],
+      answer: "巴西",
+      hint: "呢座張開雙臂嘅巨大雕像，喺南美洲一個以足球同森巴舞出名嘅國家。",
+      explain: "里約熱內盧基督像喺巴西，企喺里約熱內盧一座山上，張開雙臂望住城市。"
     },
     {
-      id: "gz-maker-date",
-      topic: "bonus",
-      covers: ["gz-maker"],
-      bonus: true,
-      q: "【比賽／展覽加分題】「廣州 Maker Fair」嘅公布日期係？",
-      options: [
-        "2026年10月16日至19日",
-        "2026年10月30日至11月1日",
-        "2026年10月23日至26日",
-        "2026年9月17日至21日"
-      ],
-      answer: "2026年10月16日至19日",
-      hint: "呢項喺2026年10月中舉行，早過廣州增城姊妹學校交流活動。",
-      explain: "「廣州 Maker Fair」日期係2026年10月16日至19日。2026年10月30日至11月1日係「廣州增城姊妹學校交流活動」。",
-      source: { tour: "廣州 Maker Fair", fact: "性質：IT 展覽；日期：2026年10月16日至19日", field: "日期" }
+      id: "londoneye-city",
+      band: 1,
+      landmarks: ["london-eye"],
+      region: "europe",
+      q: "「倫敦眼」呢個巨型摩天輪喺邊個城市？",
+      options: ["倫敦", "巴黎", "紐約", "悉尼"],
+      answer: "倫敦",
+      hint: "呢個巨型摩天輪嘅名已經提示咗所在城市，佢喺英國首都一條大河嘅岸邊。",
+      explain: "倫敦眼喺英國倫敦，係泰晤士河畔一個好出名嘅摩天輪。"
     },
     {
-      id: "drone-kind",
-      topic: "bonus",
-      covers: ["sz-drone"],
-      bonus: true,
-      q: "【比賽／展覽加分題】「深圳 無人機培訓」喺官方安排入面嘅性質係？",
-      options: ["IT 比賽", "IT 展覽", "學生交流團", "姊妹學校交流"],
-      answer: "IT 比賽",
-      hint: "呢項喺深圳舉行，官方列作資訊科技比賽項目，唔是銀樂隊或光明姊妹學校嗰兩個學生交流團。",
-      explain: "「深圳 無人機培訓」嘅官方性質係 IT 比賽，日期係2026年10月16日至20日。呢項係加分題，並非已確定學生交流團。",
-      source: { tour: "深圳 無人機培訓", fact: "性質：IT 比賽；日期：2026年10月16日至20日", field: "活動性質" }
+      id: "victoriaharbour-place",
+      band: 1,
+      landmarks: ["victoria-harbour"],
+      region: "asia",
+      q: "維多利亞港喺邊度？",
+      options: ["香港", "新加坡", "悉尼", "倫敦"],
+      answer: "香港",
+      hint: "呢個港口就喺我哋日常生活附近，兩岸有好多高樓，夜晚景色好出名。",
+      explain: "維多利亞港喺香港，係香港最著名嘅海港同城市景色之一。"
     },
     {
-      id: "drone-date",
-      topic: "bonus",
-      covers: ["sz-drone"],
-      bonus: true,
-      q: "【比賽／展覽加分題】「深圳 無人機培訓」嘅公布日期係？",
-      options: [
-        "2026年10月16日至20日",
-        "2026年9月15日至19日",
-        "2026年10月28日至29日",
-        "2026年10月16日至19日"
-      ],
-      answer: "2026年10月16日至20日",
-      hint: "呢項喺2026年10月中舉行，結束日係20日，唔好同廣州 Maker Fair 嘅結束日混淆。",
-      explain: "「深圳 無人機培訓」日期係2026年10月16日至20日。9月15日至19日係銀樂隊少青團；10月28日至29日係光明姊妹學校交流。",
-      source: { tour: "深圳 無人機培訓", fact: "性質：IT 比賽；日期：2026年10月16日至20日", field: "日期" }
+      id: "niagara-continent",
+      band: 1,
+      landmarks: ["niagara"],
+      region: "americas",
+      q: "尼亞加拉瀑布喺邊個洲？",
+      options: ["北美洲", "非洲", "歐洲", "大洋洲"],
+      answer: "北美洲",
+      hint: "呢個大瀑布唔係喺非洲，而係喺西半球一個由兩個國家接壤嘅地方。",
+      explain: "尼亞加拉瀑布喺北美洲，位於加拿大同美國之間。"
     },
-    {
-      id: "taipei-kind",
-      topic: "bonus",
-      covers: ["taipei-maker"],
-      bonus: true,
-      q: "【比賽／展覽加分題】「台北 Maker Fair」喺官方安排入面嘅性質係？",
-      options: ["IT 展覽", "IT 比賽", "閱讀及歷史文化交流", "學生交流團"],
-      answer: "IT 展覽",
-      hint: "呢項喺台北舉行，官方性質屬於展覽；唔好當成12月嘅台灣閱讀及歷史文化交流團。",
-      explain: "「台北 Maker Fair」係 IT 展覽，日期係2026年10月23日至26日。呢項係加分題，並非已確定學生交流團。台灣閱讀及歷史文化交流團則係2026年12月3日至6日。",
-      source: { tour: "台北 Maker Fair", fact: "性質：IT 展覽；日期：2026年10月23日至26日", field: "活動性質" }
-    },
-    {
-      id: "taipei-date",
-      topic: "bonus",
-      covers: ["taipei-maker"],
-      bonus: true,
-      q: "【比賽／展覽加分題】「台北 Maker Fair」嘅公布日期係？",
-      options: [
-        "2026年10月23日至26日",
-        "2026年12月3日至6日",
-        "2026年10月16日至19日",
-        "2026年9月17日至21日"
-      ],
-      answer: "2026年10月23日至26日",
-      hint: "呢項喺2026年10月下旬舉行，早過12月初嘅台灣閱讀及歷史文化交流團。",
-      explain: "「台北 Maker Fair」日期係2026年10月23日至26日。2026年12月3日至6日係「台灣閱讀及歷史文化交流團」。",
-      source: { tour: "台北 Maker Fair", fact: "性質：IT 展覽；日期：2026年10月23日至26日", field: "日期" }
-    }
-  ];
 
-  /* 每局 12 題：11 個主線主題（覆蓋全部已確定學生交流團）+ 第 12 題加分題。 */
-  const TOPICS = [
-    { id: "nagoya", level: 1, ids: ["nagoya-country", "nagoya-date"] },
-    { id: "place-easy-a", level: 2, ids: ["taiwan-place", "qingyuan-city"] },
-    { id: "fuzhou", level: 3, ids: ["fuzhou-place", "fuzhou-nature"] },
-    { id: "shenzhen-pair", level: 4, ids: ["sz-distinguish"] },
-    { id: "zhangjiagang", level: 5, ids: ["zjg-nature", "zjg-date"] },
-    { id: "harbin-changchun", level: 6, ids: ["harbin-cities", "harbin-region", "harbin-date"] },
-    { id: "changsha-shanghai", level: 7, ids: ["cs-sh-diff"] },
-    { id: "gz-zengcheng", level: 8, ids: ["zengcheng-date", "zengcheng-name"] },
-    { id: "place-easy-b", level: 9, ids: ["taiwan-nature", "qingyuan-nature", "qingyuan-date"] },
-    { id: "bett-uk", level: 10, ids: ["bett-year", "bett-date", "bett-country", "jan-2027"] },
-    { id: "shenyang", level: 11, ids: ["shenyang-theme", "shenyang-city", "shenyang-year"] },
-    { id: "bonus", level: 12, ids: [
-      "seoul-place", "seoul-kind", "hackmit-place", "hackmit-kind",
-      "id-oct-date", "id-dec-date", "gz-maker-kind", "gz-maker-date",
-      "drone-kind", "drone-date", "taipei-kind", "taipei-date"
-    ] }
+    /* ——— 第二帶（中）：再精準啲嘅城市／國家，或明顯特徵同用途 ——— */
+    {
+      id: "pisa-place",
+      band: 2,
+      landmarks: ["pisa"],
+      region: "europe",
+      q: "比薩斜塔喺邊個國家邊個城市？",
+      options: ["意大利比薩", "意大利羅馬", "法國巴黎", "西班牙巴塞隆拿"],
+      answer: "意大利比薩",
+      hint: "呢座塔因為明顯向一邊傾斜而出名，佢唔係喺意大利首都。",
+      explain: "比薩斜塔喺意大利比薩，因為塔身明顯傾斜而聞名世界。"
+    },
+    {
+      id: "taj-country",
+      band: 2,
+      landmarks: ["taj-mahal"],
+      region: "asia",
+      q: "泰姬陵喺邊個國家？",
+      options: ["印度", "柬埔寨", "泰國", "埃及"],
+      answer: "印度",
+      hint: "呢座白色大理石陵墓喺南亞，唔係東南亞，亦唔係非洲。",
+      explain: "泰姬陵喺印度阿格拉，係一座好著名嘅白色大理石陵墓。"
+    },
+    {
+      id: "eiffel-material",
+      band: 2,
+      landmarks: ["eiffel"],
+      region: "europe",
+      q: "巴黎鐵塔（艾菲爾鐵塔）主要用咩建成？",
+      options: ["鋼鐵", "大理石", "木材", "玻璃"],
+      answer: "鋼鐵",
+      hint: "呢座塔睇落係深色金屬骨架，可以行樓梯或坐升降機上去望城市。",
+      explain: "巴黎鐵塔主要用鋼鐵建成，係一座可以登高望巴黎市景嘅高塔。"
+    },
+    {
+      id: "opera-shape",
+      band: 2,
+      landmarks: ["sydney-opera"],
+      region: "oceania",
+      q: "悉尼歌劇院最容易認嘅外形，比較似咩？",
+      options: ["白色貝殼", "三角形金字塔", "橙色大橋", "獅子魚身"],
+      answer: "白色貝殼",
+      hint: "佢嘅屋頂由幾塊彎曲、淺色嘅殼狀結構組成，就企喺海邊。",
+      explain: "悉尼歌劇院最出名係個白色、好似貝殼或者船帆嘅屋頂，係用作表演嘅建築。"
+    },
+    {
+      id: "goldengate-color",
+      band: 2,
+      landmarks: ["golden-gate"],
+      region: "americas",
+      q: "金門大橋最為人熟悉嘅顏色係？",
+      options: ["橙紅色", "純白色", "金黃色", "深藍色"],
+      answer: "橙紅色",
+      hint: "雖然名叫「金門」，橋身並唔係金色，而係一種好醒目、偏暖嘅顏色。",
+      explain: "金門大橋橋身係好容易認嘅橙紅色，橫跨美國舊金山附近嘅海峽。"
+    },
+    {
+      id: "bigben-use",
+      band: 2,
+      landmarks: ["big-ben"],
+      region: "europe",
+      q: "大笨鐘最主要係一件咩用途嘅建築？",
+      options: ["鐘樓", "橋樑", "歌劇院", "摩天輪"],
+      answer: "鐘樓",
+      hint: "大家認得佢，多數因為高塔上面有幾個好大嘅鐘面。",
+      explain: "大笨鐘其實係鐘嘅名字，大家通常用呢個名稱呼倫敦國會大廈旁邊嗰座鐘樓。"
+    },
+    {
+      id: "canyon-country",
+      band: 2,
+      landmarks: ["grand-canyon"],
+      region: "americas",
+      q: "大峽谷呢個自然奇觀主要喺邊個國家？",
+      options: ["美國", "巴西", "澳洲", "埃及"],
+      answer: "美國",
+      hint: "呢個由河流長年切割岩石形成嘅巨大谷地，喺北美洲。",
+      explain: "大峽谷主要喺美國，係由河流長年切割岩石而形成嘅巨大谷地。"
+    },
+    {
+      id: "reef-country",
+      band: 2,
+      landmarks: ["great-barrier"],
+      region: "oceania",
+      q: "大堡礁主要喺邊個國家附近嘅海域？",
+      options: ["澳洲", "日本", "巴西", "南非"],
+      answer: "澳洲",
+      hint: "呢個超大型珊瑚礁喺南半球一個大國嘅東岸海域。",
+      explain: "大堡礁喺澳洲東岸海域，係全世界最著名嘅珊瑚礁之一。"
+    },
+    {
+      id: "forbidden-city",
+      band: 2,
+      landmarks: ["forbidden-city"],
+      region: "asia",
+      q: "紫禁城（故宮）喺中國邊個城市？",
+      options: ["北京", "上海", "西安", "廣州"],
+      answer: "北京",
+      hint: "呢度以前係皇帝住嘅宮殿建築群，就喺而家中國嘅首都。",
+      explain: "紫禁城又叫故宮，喺中國北京，以前係皇帝處理朝政同生活嘅宮殿。"
+    },
+    {
+      id: "terracotta-city",
+      band: 2,
+      landmarks: ["terracotta"],
+      region: "asia",
+      q: "兵馬俑主要喺中國邊個城市出土同展出？",
+      options: ["西安", "北京", "上海", "南京"],
+      answer: "西安",
+      hint: "呢啲陶製兵士同馬匹，同中國古代一位皇帝嘅陵墓有關，喺西北一個古都。",
+      explain: "兵馬俑喺中國西安，係同秦始皇陵有關嘅陶製兵士同馬匹。"
+    },
+    {
+      id: "canton-tower-city",
+      band: 2,
+      landmarks: ["canton-tower"],
+      region: "asia",
+      q: "廣州塔（外號「小蠻腰」）喺邊個城市？",
+      options: ["廣州", "深圳", "上海", "香港"],
+      answer: "廣州",
+      hint: "呢座高塔嘅正式名稱已經寫出城市，外形中間較幼，睇落好似扭咗一樣。",
+      explain: "廣州塔喺中國廣州，因為外形中間較幼，好多人都叫佢「小蠻腰」。"
+    },
+    {
+      id: "petronas-city",
+      band: 2,
+      landmarks: ["petronas"],
+      region: "asia",
+      q: "雙峰塔（兩座由空中天橋連住嘅高樓）喺邊個城市？",
+      options: ["吉隆坡", "新加坡", "台北", "曼谷"],
+      answer: "吉隆坡",
+      hint: "呢兩座連住一齊嘅高樓喺馬來西亞嘅首都。",
+      explain: "雙峰塔喺馬來西亞首都吉隆坡，係兩座由空中天橋連住嘅高樓。"
+    },
+    {
+      id: "sphinx-country",
+      band: 2,
+      landmarks: ["giza"],
+      region: "africa",
+      q: "獅身人面像喺邊個國家？",
+      options: ["埃及", "希臘", "印度", "中國"],
+      answer: "埃及",
+      hint: "呢座石像有人面同獅子身，就喺非洲東北部嗰啲大金字塔附近。",
+      explain: "獅身人面像喺埃及吉薩，同附近嘅金字塔一齊，係古埃及好著名嘅遺跡。"
+    },
+    {
+      id: "tablemountain-country",
+      band: 2,
+      landmarks: ["table-mountain"],
+      region: "africa",
+      q: "桌山（山頂睇落好平坦）主要喺邊個國家？",
+      options: ["南非", "肯尼亞", "埃及", "澳洲"],
+      answer: "南非",
+      hint: "呢座山頂好平坦嘅山，喺非洲南端一個沿海城市後面。",
+      explain: "桌山喺南非開普敦，因為山頂睇落好平坦，好似一張桌子而得名。"
+    },
+    {
+      id: "kinkakuji-city",
+      band: 2,
+      landmarks: ["kinkakuji"],
+      region: "asia",
+      q: "金閣寺喺日本邊個城市？",
+      options: ["京都", "東京", "大阪", "名古屋"],
+      answer: "京都",
+      hint: "呢座外面鋪咗金箔嘅寺廟，喺日本一個以古寺廟同庭園出名嘅古都，唔係而家嘅首都。",
+      explain: "金閣寺喺日本京都，因為寺廟外層鋪咗金箔，睇落金光閃閃。"
+    },
+    {
+      id: "harbin-ice",
+      band: 2,
+      landmarks: ["harbin-ice"],
+      region: "asia",
+      q: "以大型冰燈、雪雕同冰雪大世界出名嘅冰雪節，主要喺中國邊個城市舉辦？",
+      options: ["哈爾濱", "北京", "上海", "深圳"],
+      answer: "哈爾濱",
+      hint: "呢個冰燈同雪雕節慶喺中國東北一個冬天非常寒冷嘅城市。",
+      explain: "哈爾濱以冬天嘅冰燈、雪雕同冰雪大世界出名，喺中國東北部。"
+    },
+
+    /* ——— 第三帶（較難）：容易混淆嘅著名景點配對或較易搞錯嘅所在地 ——— */
+    {
+      id: "opera-vs-bridge",
+      band: 3,
+      landmarks: ["sydney-opera", "harbour-bridge"],
+      region: "oceania",
+      q: "悉尼歌劇院同悉尼海港大橋，點樣最容易分辨？",
+      options: [
+        "歌劇院係白色殼形建築，海港大橋係拱形鋼橋",
+        "歌劇院係拱形鋼橋，海港大橋係白色殼形建築",
+        "兩座都係白色殼形建築，只係顏色深淺唔同",
+        "兩座都係橙色大橋，只係一條較長"
+      ],
+      answer: "歌劇院係白色殼形建築，海港大橋係拱形鋼橋",
+      hint: "一個係海邊用嚟睇表演嘅建築，外形似殼；另一個係俾車同行人過海嘅大橋。",
+      explain: "悉尼歌劇院係白色殼形嘅表演場地；悉尼海港大橋係一條拱形鋼橋。兩者一齊構成悉尼港口嘅著名景色。"
+    },
+    {
+      id: "pisa-vs-eiffel",
+      band: 3,
+      landmarks: ["pisa", "eiffel"],
+      region: "europe",
+      q: "比薩斜塔同巴黎鐵塔，最大分別係？",
+      options: [
+        "比薩斜塔係傾斜嘅石塔，巴黎鐵塔係鋼鐵高塔",
+        "比薩斜塔喺法國，巴黎鐵塔喺意大利",
+        "兩座都喺法國，只係高度唔同",
+        "兩座都係現代鋼鐵橋樑"
+      ],
+      answer: "比薩斜塔係傾斜嘅石塔，巴黎鐵塔係鋼鐵高塔",
+      hint: "一座因為明顯傾斜而出名；另一座係另一個國家首都入面嘅金屬高塔。",
+      explain: "比薩斜塔喺意大利比薩，係一座明顯傾斜嘅石塔；巴黎鐵塔喺法國巴黎，係鋼鐵建成嘅高塔。"
+    },
+    {
+      id: "christ-vs-liberty",
+      band: 3,
+      landmarks: ["christ-redeemer", "statue-liberty"],
+      region: "americas",
+      q: "里約熱內盧基督像同紐約自由神像，點樣正確分辨？",
+      options: [
+        "基督像喺巴西，自由神像喺美國紐約",
+        "基督像喺美國紐約，自由神像喺巴西",
+        "兩座都喺美國，只係一座喺西岸",
+        "兩座都喺巴西，只係一座企喺橋上"
+      ],
+      answer: "基督像喺巴西，自由神像喺美國紐約",
+      hint: "一座張開雙臂，企喺南美洲一座山上；另一座就喺北美洲一個大港口歡迎旅客。",
+      explain: "里約熱內盧基督像喺巴西；自由神像喺美國紐約。兩座都係好著名嘅大型雕像，但所在國家同城市都唔同。"
+    },
+    {
+      id: "angkor-country",
+      band: 3,
+      landmarks: ["angkor"],
+      region: "asia",
+      q: "吳哥窟係邊個國家嘅著名古蹟？",
+      options: ["柬埔寨", "泰國", "越南", "印度"],
+      answer: "柬埔寨",
+      hint: "呢座大型古老寺廟群喺東南亞，但唔係泰國，亦唔係越南。",
+      explain: "吳哥窟喺柬埔寨，係東南亞好著名嘅古老寺廟遺跡。"
+    },
+    {
+      id: "machu-country",
+      band: 3,
+      landmarks: ["machu-picchu"],
+      region: "americas",
+      q: "馬丘比丘係邊個國家嘅著名古蹟？",
+      options: ["秘魯", "巴西", "墨西哥", "埃及"],
+      answer: "秘魯",
+      hint: "呢度遺跡喺南美洲高山上，同印加文明有關，但唔係喺以基督像出名嗰個國家。",
+      explain: "馬丘比丘喺秘魯，係印加文明喺高山上留下來嘅著名遺跡。"
+    },
+    {
+      id: "taipei101-vs-towers",
+      band: 3,
+      landmarks: ["taipei101"],
+      region: "asia",
+      q: "以下邊一項正確描述台北 101？",
+      options: [
+        "佢係台灣台北一座著名高樓",
+        "佢係上海黃浦江畔一座有圓球嘅塔",
+        "佢係吉隆坡兩座連住嘅雙子塔",
+        "佢係廣州一座中間較幼嘅高塔"
+      ],
+      answer: "佢係台灣台北一座著名高樓",
+      hint: "呢座高樓嘅名入面有城市名，亦有一個數字。",
+      explain: "台北 101 喺台灣台北。上海有圓球嘅係東方明珠，吉隆坡雙子塔係雙峰塔，廣州中間較幼嘅係廣州塔。"
+    },
+    {
+      id: "towerbridge-vs-bigben",
+      band: 3,
+      landmarks: ["tower-bridge", "big-ben"],
+      region: "europe",
+      q: "倫敦塔橋同大笨鐘，點樣最容易分辨？",
+      options: [
+        "塔橋係可以開合嘅橋，大笨鐘係有大鐘面嘅鐘樓",
+        "塔橋係鐘樓，大笨鐘係可以開合嘅橋",
+        "兩座都係巴黎塞納河上嘅橋",
+        "兩座都喺紐約港口"
+      ],
+      answer: "塔橋係可以開合嘅橋，大笨鐘係有大鐘面嘅鐘樓",
+      hint: "一個用嚟過河，橋面必要時可以打開讓船經過；另一個係高塔上面有鐘。",
+      explain: "倫敦塔橋係泰晤士河上一條可以開合嘅橋；大笨鐘則係國會大廈旁邊有大鐘面嘅鐘樓。"
+    },
+    {
+      id: "sagrada-city",
+      band: 3,
+      landmarks: ["sagrada"],
+      region: "europe",
+      q: "聖家堂呢座有好多尖塔、外觀好特別嘅教堂，喺邊個城市？",
+      options: ["巴塞隆拿", "馬德里", "羅馬", "巴黎"],
+      answer: "巴塞隆拿",
+      hint: "佢喺西班牙，但唔係首都，而係一個靠地中海、以獨特建築出名嘅城市。",
+      explain: "聖家堂喺西班牙巴塞隆拿，係一座外觀好特別、至今仍在修建嘅教堂。"
+    },
+    {
+      id: "acropolis-country",
+      band: 3,
+      landmarks: ["acropolis"],
+      region: "europe",
+      q: "雅典衛城同上面嘅帕特農神廟，喺邊個國家？",
+      options: ["希臘", "意大利", "埃及", "土耳其"],
+      answer: "希臘",
+      hint: "呢啲古神廟喺南歐一個被視為西方古典文明源頭嘅國家，就喺佢嘅首都山上。",
+      explain: "雅典衛城同帕特農神廟喺希臘雅典，係古希臘好著名嘅遺跡。"
+    },
+    {
+      id: "halong-country",
+      band: 3,
+      landmarks: ["ha-long"],
+      region: "asia",
+      q: "下龍灣呢個有好多石灰岩島嘅海上奇觀，喺邊個國家？",
+      options: ["越南", "泰國", "菲律賓", "日本"],
+      answer: "越南",
+      hint: "呢個灣喺東南亞，靠近中國南邊一個形狀狹長嘅國家。",
+      explain: "下龍灣喺越南，以海上一座座石灰岩島同奇岩出名。"
+    },
+    {
+      id: "gyeongbok-city",
+      band: 3,
+      landmarks: ["gyeongbokgung"],
+      region: "asia",
+      q: "景福宮呢座著名宮殿喺邊個城市？",
+      options: ["首爾", "東京", "北京", "台北"],
+      answer: "首爾",
+      hint: "佢喺韓國首都，係朝鮮時代好有名嘅宮殿。",
+      explain: "景福宮喺韓國首爾，係朝鮮時代好著名嘅宮殿。"
+    },
+    {
+      id: "grandpalace-city",
+      band: 3,
+      landmarks: ["grand-palace"],
+      region: "asia",
+      q: "泰國大皇宮主要喺邊個城市？",
+      options: ["曼谷", "清邁", "新加坡", "金邊"],
+      answer: "曼谷",
+      hint: "佢喺泰國首都，建築金碧輝煌，附近仲有好出名嘅玉佛。",
+      explain: "泰國大皇宮喺首都曼谷，係泰國好著名嘅皇家建築群。"
+    },
+    {
+      id: "uluru-country",
+      band: 3,
+      landmarks: ["uluru"],
+      region: "oceania",
+      q: "烏魯魯（一座喺沙漠中間好巨大嘅紅岩石）喺邊個國家？",
+      options: ["澳洲", "美國", "南非", "埃及"],
+      answer: "澳洲",
+      hint: "呢塊巨大紅岩喺南半球一個大國嘅內陸沙漠。",
+      explain: "烏魯魯喺澳洲內陸，係一塊非常巨大、顏色偏紅嘅岩石，亦係當地原住民嘅神聖之地。"
+    },
+    {
+      id: "niagara-countries",
+      band: 3,
+      landmarks: ["niagara"],
+      region: "americas",
+      q: "尼亞加拉瀑布主要位於邊兩個國家之間？",
+      options: ["加拿大同美國", "美國同墨西哥", "英國同法國", "巴西同秘魯"],
+      answer: "加拿大同美國",
+      hint: "呢個大瀑布喺北美洲東部，其中一邊係一個英語為主嘅大國，另一邊係佢北面嘅鄰國。",
+      explain: "尼亞加拉瀑布位於加拿大同美國之間，係北美洲好著名嘅大瀑布。"
+    },
+    {
+      id: "pearl-vs-canton",
+      band: 3,
+      landmarks: ["oriental-pearl", "canton-tower"],
+      region: "asia",
+      q: "東方明珠同廣州塔，點樣正確分辨？",
+      options: [
+        "東方明珠喺上海，塔身有幾粒大圓球；廣州塔喺廣州，外形中間較幼",
+        "東方明珠喺廣州，廣州塔喺上海",
+        "兩座都喺北京，只係一座較高",
+        "兩座都喺台北，只係顏色唔同"
+      ],
+      answer: "東方明珠喺上海，塔身有幾粒大圓球；廣州塔喺廣州，外形中間較幼",
+      hint: "一座企喺黃浦江附近，外形有圓球；另一座喺珠江附近，外號同腰身有關。",
+      explain: "東方明珠喺上海，塔身有幾粒大圓球；廣州塔喺廣州，外形中間較幼，所以有「小蠻腰」此外號。"
+    },
+    {
+      id: "neuschwanstein-country",
+      band: 3,
+      landmarks: ["neuschwanstein"],
+      region: "europe",
+      q: "新天鵝堡呢座好似童話城堡嘅建築，喺邊個國家？",
+      options: ["德國", "法國", "瑞士", "英國"],
+      answer: "德國",
+      hint: "呢座城堡喺中歐，唔係喺以巴黎鐵塔出名嘅國家，亦唔係喺阿爾卑斯山中間嗰個內陸國。",
+      explain: "新天鵝堡喺德國，因為外形好似童話城堡而聞名。"
+    },
+    {
+      id: "victoriafalls-which",
+      band: 3,
+      landmarks: ["victoria-falls"],
+      region: "africa",
+      q: "以下邊個著名瀑布喺非洲？",
+      options: ["維多利亞瀑布", "尼亞加拉瀑布", "伊瓜蘇瀑布", "天使瀑布"],
+      answer: "維多利亞瀑布",
+      hint: "正確嗰個喺非洲南部一條大河上，唔係喺北美洲，亦唔係南美洲。",
+      explain: "維多利亞瀑布喺非洲，主要位於贊比亞同津巴布韋邊界。尼亞加拉瀑布喺北美洲，伊瓜蘇瀑布同天使瀑布則喺南美洲。"
+    },
+
+    /* ——— 第四帶（最難但仍適合小五小六）：稍準確嘅著名事實，不是偏僻冷知識 ——— */
+    {
+      id: "pyramids-nile",
+      band: 4,
+      landmarks: ["giza"],
+      region: "africa",
+      q: "埃及吉薩金字塔主要屬於邊個古文明嘅遺跡，並且靠近邊一條著名大河？",
+      options: ["古埃及文明，靠近尼羅河", "古羅馬文明，靠近台伯河", "古希臘文明，靠近地中海島嶼", "印加文明，靠近亞馬遜河"],
+      answer: "古埃及文明，靠近尼羅河",
+      hint: "呢啲金字塔喺非洲東北部，附近有一條由南向北流入地中海、令兩岸可以耕田嘅大河。",
+      explain: "吉薩金字塔屬於古埃及文明，附近就係尼羅河。"
+    },
+    {
+      id: "machu-civilization",
+      band: 4,
+      landmarks: ["machu-picchu"],
+      region: "americas",
+      q: "馬丘比丘主要係邊個古文明留下來嘅遺跡？",
+      options: ["印加文明", "古埃及文明", "古羅馬文明", "瑪雅文明"],
+      answer: "印加文明",
+      hint: "呢度遺跡喺南美洲安第斯山區，唔係中美洲，亦唔係非洲。",
+      explain: "馬丘比丘喺秘魯，係印加文明留下來嘅著名古城遺跡，位於高山上。"
+    },
+    {
+      id: "victoriafalls-border",
+      band: 4,
+      landmarks: ["victoria-falls"],
+      region: "africa",
+      q: "維多利亞瀑布主要位於非洲邊兩個國家嘅邊界？",
+      options: ["贊比亞同津巴布韋", "埃及同蘇丹", "肯尼亞同坦桑尼亞", "南非同納米比亞"],
+      answer: "贊比亞同津巴布韋",
+      hint: "呢個大瀑布喺非洲南部，唔係喺金字塔所在嘅北非，亦唔係喺東非最高峰附近。",
+      explain: "維多利亞瀑布主要位於贊比亞同津巴布韋嘅邊界，喺贊比西河上。"
+    },
+    {
+      id: "kilimanjaro-country",
+      band: 4,
+      landmarks: ["kilimanjaro"],
+      region: "africa",
+      q: "非洲最高峰吉力馬扎羅山主要喺邊個國家？",
+      options: ["坦桑尼亞", "肯尼亞", "南非", "埃及"],
+      answer: "坦桑尼亞",
+      hint: "呢座高山喺東非。好多人都會以為佢喺旁邊嗰個以草原野生動物出名嘅國家，但其實主峰唔係喺嗰度。",
+      explain: "吉力馬扎羅山主要喺坦桑尼亞，雖然佢靠近肯尼亞邊界，但主峰並唔係喺肯尼亞。"
+    },
+    {
+      id: "colosseum-use",
+      band: 4,
+      landmarks: ["colosseum"],
+      region: "europe",
+      q: "羅馬競技場喺古時候最主要嘅用途係？",
+      options: ["舉行公開表演同競技", "作為皇帝日常居住嘅宮殿", "作為跨河大橋", "作為天文觀測塔"],
+      answer: "舉行公開表演同競技",
+      hint: "呢度係一座圓形嘅大型場館，中間有表演場地，四周有好多層座位。",
+      explain: "羅馬競技場喺古代主要用嚟舉行公開表演同競技，係一座大型圓形場館。"
+    },
+    {
+      id: "forbidden-use",
+      band: 4,
+      landmarks: ["forbidden-city"],
+      region: "asia",
+      q: "北京紫禁城（故宮）喺古代最主要係用嚟做咩？",
+      options: ["皇帝生活同處理朝政嘅宮殿", "防守邊疆嘅萬里城牆", "存放兵馬俑嘅地宮", "現代廣播電視塔"],
+      answer: "皇帝生活同處理朝政嘅宮殿",
+      hint: "呢度係一大片宮殿建築群，以前普通百姓唔可以隨便入去。",
+      explain: "紫禁城喺古代係皇帝生活同處理朝政嘅宮殿，而家以故宮博物院形式開放參觀。"
+    },
+    {
+      id: "towerbridge-river",
+      band: 4,
+      landmarks: ["tower-bridge"],
+      region: "europe",
+      q: "倫敦塔橋橫跨邊一條著名嘅河？",
+      options: ["泰晤士河", "塞納河", "萊茵河", "尼羅河"],
+      answer: "泰晤士河",
+      hint: "呢條河穿過英國首都，大笨鐘同倫敦眼都喺呢條河附近。",
+      explain: "倫敦塔橋橫跨英國倫敦嘅泰晤士河。塞納河喺巴黎，萊茵河主要流經歐洲中部，尼羅河則喺非洲。"
+    },
+    {
+      id: "eiffel-river",
+      band: 4,
+      landmarks: ["eiffel"],
+      region: "europe",
+      q: "巴黎鐵塔附近流過、穿過巴黎市區嘅著名河流係？",
+      options: ["塞納河", "泰晤士河", "多瑙河", "黃浦江"],
+      answer: "塞納河",
+      hint: "呢條河穿過法國首都，兩岸有好多著名博物館同橋樑。",
+      explain: "塞納河穿過法國巴黎，巴黎鐵塔就喺呢條河附近。"
+    },
+    {
+      id: "liberty-site",
+      band: 4,
+      landmarks: ["statue-liberty"],
+      region: "americas",
+      q: "自由神像主要企喺邊一類地方，歡迎早期坐船到美國嘅旅客？",
+      options: ["紐約港口嘅一個島上", "舊金山金門大橋橋面", "大峽谷谷底", "尼亞加拉瀑布旁邊"],
+      answer: "紐約港口嘅一個島上",
+      hint: "雕像唔係企喺美國西岸，而係東岸一個大城市嘅出海口。",
+      explain: "自由神像企喺美國紐約港口嘅一個島上，係早期坐船到達嘅旅客好熟悉嘅地標。"
+    },
+    {
+      id: "angkor-use",
+      band: 4,
+      landmarks: ["angkor"],
+      region: "asia",
+      q: "吳哥窟最初主要係一座咩用途嘅建築？",
+      options: ["寺廟（宗教建築）", "火車站", "現代體育場", "跨海大橋"],
+      answer: "寺廟（宗教建築）",
+      hint: "呢度有好多石塔、回廊同浮雕，係東南亞一個古老王國留下嚟做禮拜同宗教用途嘅地方。",
+      explain: "吳哥窟最初係一座寺廟，係柬埔寨好著名嘅宗教建築同古蹟。"
+    },
+    {
+      id: "wall-use",
+      band: 4,
+      landmarks: ["great-wall"],
+      region: "asia",
+      q: "萬里長城喺古代最主要嘅用途係？",
+      options: ["防守同邊界防禦", "作為皇帝居住嘅宮殿", "作為橋樑過河", "一開始就為咗俾旅客參觀而起"],
+      answer: "防守同邊界防禦",
+      hint: "佢係一條好長嘅城牆同關口系統，同保護國家邊界有關。",
+      explain: "萬里長城喺古代主要用嚟防守同邊界防禦，而家則係中國最著名嘅參觀景點之一。"
+    },
+    {
+      id: "canyon-formation",
+      band: 4,
+      landmarks: ["grand-canyon"],
+      region: "americas",
+      q: "美國大峽谷主要係點樣形成嘅？",
+      options: ["河流長年切割岩石", "近代人工挖掘", "火山一次爆出一條谷", "冰川喺海邊掘出嚟"],
+      answer: "河流長年切割岩石",
+      hint: "呢個過程好漫長，同一條流經谷地嘅河有關。",
+      explain: "美國大峽谷主要係由河流長年切割岩石而形成嘅巨大谷地。"
+    },
+    {
+      id: "reef-composition",
+      band: 4,
+      landmarks: ["great-barrier"],
+      region: "oceania",
+      q: "大堡礁主要由咩組成？",
+      options: ["珊瑚礁", "沙漠岩石", "人工填海", "冰河"],
+      answer: "珊瑚礁",
+      hint: "佢喺溫暖嘅淺海，同海洋生物建造嘅石灰質結構有關。",
+      explain: "大堡礁主要由珊瑚礁組成，喺澳洲東岸溫暖嘅淺海。"
+    },
+    {
+      id: "opera-site",
+      band: 4,
+      landmarks: ["sydney-opera"],
+      region: "oceania",
+      q: "悉尼歌劇院主要企喺邊一類位置？",
+      options: ["港口旁邊", "沙漠中間", "高山頂上", "大峽谷谷底"],
+      answer: "港口旁邊",
+      hint: "呢座白色殼形建築附近係水面同城市，唔係喺內陸沙漠或山谷深處。",
+      explain: "悉尼歌劇院企喺澳洲悉尼嘅港口旁邊，同海港大橋一齊構成港口美景。"
+    },
+    {
+      id: "bund-view",
+      band: 4,
+      landmarks: ["the-bund"],
+      region: "asia",
+      q: "上海外灘最為人熟悉嘅景色係？",
+      options: ["沿黃浦江一排歷史建築，對岸有現代高樓", "一整條萬里城牆", "一圈直立巨石", "沙漠中間嘅巨大紅岩"],
+      answer: "沿黃浦江一排歷史建築，對岸有現代高樓",
+      hint: "呢度喺中國一個沿海大都市嘅江邊，一邊係較舊嘅大樓，對面係新發展嘅高樓同塔。",
+      explain: "上海外灘沿住黃浦江，一邊係歷史建築，對岸可見現代高樓，係上海好著名嘅景色。"
+    },
+    {
+      id: "stonehenge-country",
+      band: 4,
+      landmarks: ["stonehenge"],
+      region: "europe",
+      q: "巨石陣（一圈直立大石）喺邊個國家？",
+      options: ["英國", "法國", "埃及", "意大利"],
+      answer: "英國",
+      hint: "呢圈大石喺西歐一個島國，同大笨鐘唔喺同一個城市，但係同一個國家。",
+      explain: "巨石陣喺英國，係一圈非常古老嘅直立大石，同倫敦唔喺同一個地方。"
+    }
   ];
 
   function byId(id) {
     return QUESTIONS.find((q) => q.id === id);
+  }
+
+  function questionsByBand(band) {
+    return QUESTIONS.filter((q) => q.band === band);
   }
 
   function shuffle(arr, rng) {
@@ -720,30 +812,50 @@
     return Object.assign({}, q, { options: opts });
   }
 
-  /* 第 2 題同第 9 題要分別覆蓋台灣同清遠，避免同一局漏咗其中一處。 */
+  /* 每局 12 題：四個難度帶各抽 3 題。
+   * 同一局唔重複同一景點；抽題時優先補齊未出現過嘅大洲／地區，令一局盡量跨越多個地區。 */
   function pickRound(seed) {
     const rng = mulberry32(seed == null ? (Math.random() * 0xffffffff) >>> 0 : seed);
-    const usedIds = new Set();
+    const usedLandmarks = new Set();
     const picked = [];
 
-    const preferTaiwanFirst = rng() < 0.5;
-    const topicPicks = {};
+    function pickFromBand(band, need) {
+      const pool = shuffle(questionsByBand(band), rng);
+      const chosen = [];
 
-    TOPICS.forEach((topic) => {
-      let pool = topic.ids.filter((id) => !usedIds.has(id));
-      if (topic.id === "place-easy-a") {
-        pool = preferTaiwanFirst ? ["taiwan-place"] : ["qingyuan-city"];
-      } else if (topic.id === "place-easy-b") {
-        pool = preferTaiwanFirst
-          ? ["qingyuan-nature", "qingyuan-date"]
-          : ["taiwan-nature"];
+      function available() {
+        return pool.filter((q) => {
+          if (chosen.some((c) => c.id === q.id)) return false;
+          return q.landmarks.every((m) => !usedLandmarks.has(m));
+        });
       }
-      const id = pool[Math.floor(rng() * pool.length)];
-      usedIds.add(id);
-      topicPicks[topic.id] = id;
-      const q = byId(id);
-      if (!q) throw new Error("Missing question: " + id);
-      picked.push(prepareQuestion(q, rng));
+
+      while (chosen.length < need) {
+        const cand = available();
+        if (!cand.length) {
+          throw new Error("Band " + band + " 無法抽夠題（景點唔重複）");
+        }
+        const regionCounts = {};
+        picked.concat(chosen).forEach((q) => {
+          regionCounts[q.region] = (regionCounts[q.region] || 0) + 1;
+        });
+        let min = Infinity;
+        cand.forEach((q) => {
+          const c = regionCounts[q.region] || 0;
+          if (c < min) min = c;
+        });
+        const best = cand.filter((q) => (regionCounts[q.region] || 0) === min);
+        const q = best[0];
+        chosen.push(q);
+        q.landmarks.forEach((m) => usedLandmarks.add(m));
+      }
+      return chosen;
+    }
+
+    [1, 2, 3, 4].forEach((band) => {
+      pickFromBand(band, 3).forEach((q) => {
+        picked.push(prepareQuestion(q, rng));
+      });
     });
 
     return picked;
@@ -754,10 +866,11 @@
     school: "萬鈞伯裘書院",
     event: "開放日 2026",
     LADDER,
-    TOURS,
     QUESTIONS,
-    TOPICS,
+    BANDS: [1, 2, 3, 4],
+    PER_BAND: 3,
     byId,
+    questionsByBand,
     pickRound,
     shuffle,
     mulberry32

@@ -308,7 +308,7 @@
           '<img class="hero-logo" src="./assets/school-logo.png" alt="萬鈞伯裘書院校徽" width="110" height="110">' +
           '<div class="hero-eyebrow">THE SKY IS NO LIMIT</div>' +
           " <h2>環球學習挑戰<span>誰是遊學百萬富翁</span></h2>" +
-          '<p class="lead">四選一遊學知識問答。題目只根據學校已公布交流團資料，適合小五至小六同參觀開放日嘅同學即場挑戰。</p>' +
+          '<p class="lead">四選一世界景點常識問答。題目圍繞世界著名旅遊景點，適合小五至小六同參觀開放日嘅同學即場挑戰。</p>' +
           '<div class="cta-row">' +
             '<button type="button" class="btn btn-gold" id="btn-start">開始挑戰</button>' +
             '<button type="button" class="btn btn-ghost" id="btn-help">點樣玩</button>' +
@@ -319,7 +319,7 @@
           " <p>每局有三種提示，各限用一次：50:50、觀眾投票（遊戲效果，並非真實民調）、提示卡。</p>" +
           "<p>積分只係虛擬「環球學習積分」，並非真實獎金，亦冇兌換承諾。本遊戲不收集個人資料。</p>" +
         "</div>" +
-        '<p class="fineprint">資料以學校已公布交流團為準。本遊戲只根據已公布資料設計，並非官方試題。歡迎參觀環球自主學習計劃攤位。</p>' +
+        '<p class="fineprint">題目係世界著名景點常識，並非官方試題。積分只屬虛擬，並非真實獎金。歡迎參觀環球自主學習計劃攤位。</p>' +
       "</div>";
     document.getElementById("btn-start").onclick = function () { startGame(); };
     document.getElementById("btn-help").onclick = function () { state.screen = "help"; sfx("click"); render(); };
@@ -338,11 +338,11 @@
             "<li>答對就升上一關，環球學習積分按階梯增加：100、200、<strong>500（保底）</strong>、1,000、2,000、<strong>5,000（保底）</strong>、10,000、20,000、50,000、100,000、250,000、1,000,000。</li>" +
             " <li>答錯即完局。若已通過保底關，可以帶走最近一次保底積分；未過第 3 題就答錯，今局積分為 0。</li>" +
             "<li>三種提示每局各可用一次。觀眾投票只係遊戲效果，並非真實民調。</li>" +
-            " <li>第 12 題係比賽／展覽加分題，題目會標明性質，唔好當成已確定學生交流團。</li>" +
+            " <li>題目由淺入深，涵蓋亞洲、歐洲、美洲、非洲同大洋洲嘅著名景點。每局會按難度隨機抽題，所以每位同學遇到嘅 12 題都可能唔同。</li>" +
           "</ol>" +
-          " <h3>題目來源</h3>" +
-          "<p>題目只出自學校已公布交流團事實：團名、城市、國家／地區、已公布日期同活動性質。不會問未公布行程、當地冷知識，亦不會顯示老師或學生姓名。</p>" +
-          "<p>本遊戲只根據學校已公布交流團資料，並非官方試題。資料以學校已公布交流團為準。</p>" +
+          " <h3>題目說明</h3>" +
+          "<p>題目係世界著名旅遊景點常識：景點位於邊個國家或城市、明顯特徵或用途，以及點樣分辨容易混淆嘅著名景點。不會問偏僻冷知識，亦不會收集個人資料。</p>" +
+          "<p>本遊戲並非官方試題。積分只屬虛擬「環球學習積分」，並非真實獎金。歡迎參觀環球自主學習計劃攤位。</p>" +
           '<button type="button" class="btn btn-gold" id="btn-back">返回</button>' +
         "</div>" +
       "</div>";
@@ -455,14 +455,13 @@
         ladderHtml() +
         '<div class="question-wrap">' +
           '<div class="question-card">' +
-            (q.bonus ? '<div class="badge-bonus">比賽／展覽加分題　並非已確定學生交流團</div>' : "") +
             "<h2>" + escapeHtml(q.q) + "</h2>" +
           "</div>" +
           '<div class="answers">' + answers + "</div>" +
           extra +
         "</div>" +
         '<div class="actions">' + action + "</div>" +
-        '<p class="fineprint" style="grid-column:1/-1">資料以學校已公布交流團為準。積分只屬虛擬，並非真實獎金。</p>' +
+        '<p class="fineprint" style="grid-column:1/-1">題目係世界著名景點常識。積分只屬虛擬，並非真實獎金。本遊戲不收集個人資料。</p>' +
       "</div>";
 
     document.getElementById("btn-sound").onclick = toggleSound;
@@ -512,7 +511,7 @@
       ? "你答啱全部 12 題，成功登上環球學習積分階梯頂峰。"
       : (state.finalPrize > 0
         ? "答錯一題就結束，但因為已通過保底關，可以帶走呢筆虛擬積分。"
-        : "答錯一題就結束。溫習已公布交流團資料之後，歡迎再玩。");
+        : "答錯一題就結束。溫習世界著名景點常識之後，歡迎再玩。");
     $app.innerHTML =
       bgHtml() +
       (state.won || state.finalPrize >= 5000 ? confettiHtml() : "") +
@@ -524,8 +523,8 @@
           '<div class="big-prize">$' + formatPrize(state.finalPrize) + "</div>" +
           "<p>環球學習積分（虛擬，並非真實獎金，亦冇兌換承諾）</p>" +
           "<p>" + sub + "</p>" +
-          "<p>資料以學校已公布交流團為準。本遊戲只根據已公布資料設計，並非官方試題。</p>" +
-          "<p>歡迎參觀環球自主學習計劃攤位，了解學校交流團同環球學習。</p>" +
+          "<p>本遊戲並非官方試題。</p>" +
+          "<p>歡迎參觀環球自主學習計劃攤位。</p>" +
           '<div class="cta-row"><button type="button" class="btn btn-gold" id="btn-again">再玩一次</button></div>' +
         "</div>" +
         '<p class="fineprint">不收集個人資料，成績亦不會上載。職員可撳「再玩一次」接待下一位。</p>' +

@@ -1,7 +1,7 @@
 {
   "name": "環球學習挑戰｜誰是遊學百萬富翁",
   "short_name": "遊學百萬富翁",
-  "description": "萬鈞伯裘書院開放日問答遊戲。題目只根據學校已公布交流團資料，並非官方試題。",
+  "description": "萬鈞伯裘書院開放日問答遊戲。以世界著名旅遊景點常識為題，並非官方試題。",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
