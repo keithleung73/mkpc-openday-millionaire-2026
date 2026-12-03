@@ -1,0 +1,31 @@
+{
+  "name": "Global Learning Challenge | Who Wants to Be a Study-Tour Millionaire",
+  "short_name": "Study Millionaire",
+  "description": "Man Kwan Pak Kau College Open Day quiz on well-known world landmarks. Not an official exam.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#070b1c",
+  "theme_color": "#070b1c",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
