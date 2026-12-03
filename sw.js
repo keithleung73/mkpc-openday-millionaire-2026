@@ -1,6 +1,6 @@
 /* 快取名稱必須獨立，不可同校內其他開放日遊戲共用或互相清除。
  * 啟動時只清理本遊戲（此前綴）舊版快取，絕不可刪走其他遊戲嘅 cache。 */
-const CACHE = "openday-millionaire-2026-v3";
+const CACHE = "openday-millionaire-2026-v4";
 const PREFIX = "openday-millionaire-2026-";
 const ASSETS = [
   "./",

@@ -78,7 +78,7 @@ iPad 同部電腦喺同一網絡時，用電腦嘅區域網 IP 取代「本機�
 
 ## 檔案說明
 
-相對路徑一律用 `./...`，方便之後放上靜態網站。Service worker 快取名稱為 `openday-millionaire-2026-v3`（由 v2 更新，避免舊介面或舊題仍留喺 iPad）。啟動時只會清理本遊戲此前綴（`openday-millionaire-2026-`）嘅舊快取，唔會影響校內其他開放日遊戲。資料夾內有空白 `.nojekyll`，方便之後用 GitHub Pages 發佈。
+相對路徑一律用 `./...`，方便之後放上靜態網站。Service worker 快取名稱為 `openday-millionaire-2026-v4`（由 v3 更新，避免 iPad 仍停留舊版面或舊題）。啟動時只會清理本遊戲此前綴（`openday-millionaire-2026-`）嘅舊快取，唔會影響校內其他開放日遊戲。資料夾內有空白 `.nojekyll`，方便之後用 GitHub Pages 發佈。
 
 ```
 index.html
