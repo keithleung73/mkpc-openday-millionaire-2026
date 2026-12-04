@@ -35,6 +35,10 @@ python3 -m http.server 8080
 
 iPad 同部電腦喺同一網絡時，用電腦嘅區域網 IP 取代「本機網址」。之後可喺 Safari 用「加到主畫面」，當作業面 App（PWA）。預設會註冊 service worker，支援離線重玩。切換語言時，加到主畫面嘅顯示名稱會跟 `manifest.webmanifest`（中文）或 `manifest-en.webmanifest`（英文）。
 
+**攤位 iPad 如果之前開過 v4：** 積分階梯已加大（快取 `openday-millionaire-2026-v5`）。舊主畫面可能仍顯示 v4 嘅細階梯。請重新整理頁面；如果階梯仍然好細，刪走主畫面圖示，再開 Safari 加一次「加到主畫面」，確認見到較大嘅積分階梯先開始接待。
+
+If an iPad already opened the v4 site, it may keep the smaller ladder until the service worker updates. Refresh the page, or remove the Home Screen icon and add it again, so the device loads cache `openday-millionaire-2026-v5` before the booth opens.
+
 檔案協定（直接雙撃 `index.html`）通常都可以玩，但部分瀏覽器唔會啟用 service worker。公開攤位建議用伺服器或稍後由校方放上靜態網頁空間。
 
 ### 聲音
@@ -78,7 +82,7 @@ iPad 同部電腦喺同一網絡時，用電腦嘅區域網 IP 取代「本機�
 
 ## 檔案說明
 
-相對路徑一律用 `./...`，方便之後放上靜態網站。Service worker 快取名稱為 `openday-millionaire-2026-v4`（由 v3 更新，避免 iPad 仍停留舊版面或舊題）。啟動時只會清理本遊戲此前綴（`openday-millionaire-2026-`）嘅舊快取，唔會影響校內其他開放日遊戲。資料夾內有空白 `.nojekyll`，方便之後用 GitHub Pages 發佈。
+相對路徑一律用 `./...`，方便之後放上靜態網站。Service worker 快取名稱為 `openday-millionaire-2026-v5`（由 v4 更新，積分階梯加大，避免 iPad 仍停留細階梯）。啟動時只會清理本遊戲此前綴（`openday-millionaire-2026-`）嘅舊快取，唔會影響校內其他開放日遊戲，亦唔會刪走 `openday-exchange-2026-v2-boardgame`。資料夾內有空白 `.nojekyll`，方便之後用 GitHub Pages 發佈。
 
 ```
 index.html
